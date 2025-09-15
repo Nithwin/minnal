@@ -1,15 +1,29 @@
 {
   "name": "minnal",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "",
-  "main": "index.js",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports":{
+    ".":{
+      "import":"./dist/esm/index.js",
+      "require":"./dist/cjs/index.js"
+    }
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "clean":"rm -rf dist",
+    "build:cjs":"tsc -p tsconfig.cjs.json",
+    "build:esm":"tsc -p tsconfig.esm.json",
+    "build":"npm run clean && npm run build:cjs && npm run build:esm"
   },
   "keywords": [],
-  "author": "",
+  "author": {
+    "name": "Nithwin",
+    "email": "vmnithwin@gmail.com",
+    "url": "https://github.com/Nithwin"
+  },
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "pg": "^8.16.3"
   },
